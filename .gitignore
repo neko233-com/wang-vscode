@@ -1,0 +1,10 @@
+/node_modules/
+/language/
+/out/
+*.vsix
+.vscode/
+*.log
+.env*
+*.key
+*.pem
+.DS_Store

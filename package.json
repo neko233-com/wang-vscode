@@ -1,0 +1,65 @@
+{
+  "name": "wang-lang",
+  "displayName": "Wang",
+  "description": "Wang highlighting, formatting, definitions, references, hover, outline and local rename",
+  "version": "1.0.0",
+  "main": "./extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Formatting requires a trusted workspace. Syntax highlighting remains available."
+    }
+  },
+  "publisher": "neko233-com",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Formatters"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/neko233-com/wang-vscode"
+  },
+  "contributes": {
+    "configuration": {
+      "title": "Wang",
+      "properties": {
+        "wang.executablePath": {
+          "type": "string",
+          "scope": "machine",
+          "default": "",
+          "description": "Absolute Wang CLI path. Defaults to WANG_CLI, then wang on PATH."
+        }
+      }
+    },
+    "configurationDefaults": {
+      "[wang]": {
+        "editor.insertSpaces": true,
+        "editor.tabSize": 4
+      }
+    },
+    "languages": [
+      {
+        "id": "wang",
+        "aliases": [
+          "Wang",
+          "wang"
+        ],
+        "extensions": [
+          ".wang"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "wang",
+        "scopeName": "source.wang",
+        "path": "./syntaxes/wang.tmLanguage.json"
+      }
+    ]
+  }
+}
